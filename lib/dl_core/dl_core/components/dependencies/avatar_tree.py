@@ -96,8 +96,8 @@ class AvatarTreeResolver(AvatarTreeResolverBase):
         assert user_avatar_ids, "Must have at least one user-managed source"
 
         try:
-            min_rank = min(rank for avatar_id, rank in ranks.items() if avatar_id in user_avatar_ids)
-        except ValueError as e:
+            min_rank = min(ranks[avatar_id] for avatar_id in user_avatar_ids)
+        except (KeyError, ValueError) as e:
             raise exc.UnboundAvatarError(
                 "Detected the usage of an unbound avatar. " "Dataset is configured incorrectly."
             ) from e
